@@ -62,42 +62,57 @@ namespace HainanWatchdog
             _workerLeaf = Path.GetFileName(_workerScript);
             _repoUrlPath = Path.Combine(baseDir, "github-url.txt");
 
+            BackColor = Color.FromArgb(246, 248, 252);
             Text = "课程监听助手";
-            Size = new Size(900, 650);
-            MinimumSize = new Size(760, 500);
+            Size = new Size(1020, 700);
+            MinimumSize = new Size(920, 620);
             StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Microsoft YaHei UI", 9F);
 
             Label title = new Label
             {
                 Text = "课程监听助手",
-                Font = new Font("Microsoft YaHei UI", 16F, FontStyle.Bold),
-                Location = new Point(20, 16),
-                Size = new Size(500, 34)
+                Font = new Font("Microsoft YaHei UI", 20F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(31, 41, 55),
+                Location = new Point(32, 24),
+                Size = new Size(520, 42)
             };
             Controls.Add(title);
+
+            Label subtitle = new Label
+            {
+                Text = "本地桌面控制台  |  开源学习参考工具",
+                Font = new Font("Microsoft YaHei UI", 9F),
+                ForeColor = Color.FromArgb(107, 114, 128),
+                Location = new Point(34, 66),
+                Size = new Size(520, 24)
+            };
+            Controls.Add(subtitle);
 
             Label repoLabel = new Label
             {
                 Text = "GitHub 链接：",
-                Location = new Point(510, 20),
-                Size = new Size(90, 26)
+                Font = new Font("Microsoft YaHei UI", 9F),
+                ForeColor = Color.FromArgb(75, 85, 99),
+                Location = new Point(594, 26),
+                Size = new Size(100, 26)
             };
             Controls.Add(repoLabel);
 
             _repoUrlBox = new TextBox
             {
                 Text = LoadRepoUrl(),
-                Location = new Point(600, 18),
-                Size = new Size(260, 28)
+                Location = new Point(694, 22),
+                Size = new Size(286, 30),
+                BorderStyle = BorderStyle.FixedSingle
             };
             Controls.Add(_repoUrlBox);
 
             Button repoButton = new Button
             {
                 Text = "打开/保存链接",
-                Location = new Point(720, 54),
-                Size = new Size(140, 32)
+                Location = new Point(694, 60),
+                Size = new Size(286, 34)
             };
             repoButton.Click += RepoButton_Click;
             Controls.Add(repoButton);
@@ -106,17 +121,20 @@ namespace HainanWatchdog
             {
                 Text = "状态：已停止",
                 Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Bold),
-                ForeColor = Color.Firebrick,
-                Location = new Point(20, 62),
-                Size = new Size(300, 26)
+                ForeColor = Color.FromArgb(180, 35, 24),
+                Location = new Point(34, 106),
+                Size = new Size(420, 30)
             };
             Controls.Add(_statusLabel);
 
             _startButton = new Button
             {
                 Text = "启动",
-                Location = new Point(20, 98),
-                Size = new Size(100, 36)
+                Location = new Point(34, 150),
+                Size = new Size(112, 40),
+                BackColor = Color.FromArgb(37, 99, 235),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
             };
             _startButton.Click += StartButton_Click;
             Controls.Add(_startButton);
@@ -124,8 +142,11 @@ namespace HainanWatchdog
             _stopButton = new Button
             {
                 Text = "停止",
-                Location = new Point(130, 98),
-                Size = new Size(100, 36)
+                Location = new Point(158, 150),
+                Size = new Size(112, 40),
+                BackColor = Color.FromArgb(217, 45, 32),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
             };
             _stopButton.Click += StopButton_Click;
             Controls.Add(_stopButton);
@@ -133,8 +154,11 @@ namespace HainanWatchdog
             Button checkButton = new Button
             {
                 Text = "单次检测",
-                Location = new Point(240, 98),
-                Size = new Size(110, 36)
+                Location = new Point(282, 150),
+                Size = new Size(122, 40),
+                BackColor = Color.FromArgb(71, 85, 105),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
             };
             checkButton.Click += CheckButton_Click;
             Controls.Add(checkButton);
@@ -142,8 +166,11 @@ namespace HainanWatchdog
             Button muteButton = new Button
             {
                 Text = "静音",
-                Location = new Point(360, 98),
-                Size = new Size(90, 36)
+                Location = new Point(416, 150),
+                Size = new Size(112, 40),
+                BackColor = Color.FromArgb(71, 85, 105),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
             };
             muteButton.Click += MuteButton_Click;
             Controls.Add(muteButton);
@@ -151,8 +178,11 @@ namespace HainanWatchdog
             Button logButton = new Button
             {
                 Text = "打开日志",
-                Location = new Point(460, 98),
-                Size = new Size(100, 36)
+                Location = new Point(540, 150),
+                Size = new Size(122, 40),
+                BackColor = Color.FromArgb(71, 85, 105),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
             };
             logButton.Click += LogButton_Click;
             Controls.Add(logButton);
@@ -160,8 +190,8 @@ namespace HainanWatchdog
             Label intervalLabel = new Label
             {
                 Text = "检测间隔秒：",
-                Location = new Point(20, 148),
-                Size = new Size(90, 26)
+                Location = new Point(34, 212),
+                Size = new Size(110, 26)
             };
             Controls.Add(intervalLabel);
 
@@ -170,8 +200,8 @@ namespace HainanWatchdog
                 Minimum = 2,
                 Maximum = 60,
                 Value = 5,
-                Location = new Point(110, 144),
-                Size = new Size(80, 26)
+                Location = new Point(144, 208),
+                Size = new Size(90, 30)
             };
             Controls.Add(_intervalBox);
 
@@ -179,43 +209,58 @@ namespace HainanWatchdog
             {
                 Text = "自动切换下一门课程",
                 Checked = true,
-                Location = new Point(210, 146),
-                Size = new Size(220, 26)
+                Location = new Point(262, 210),
+                Size = new Size(260, 30)
             };
             Controls.Add(_autoNextBox);
 
             _courseLabel = new Label
             {
                 Text = "当前课程：-",
-                Location = new Point(20, 184),
-                Size = new Size(840, 26)
+                Font = new Font("Microsoft YaHei UI", 10F, FontStyle.Bold),
+                Location = new Point(34, 260),
+                Size = new Size(940, 30)
             };
             Controls.Add(_courseLabel);
 
             _progressLabel = new Label
             {
                 Text = "总进度：-",
-                Location = new Point(20, 212),
-                Size = new Size(840, 26)
+                Font = new Font("Microsoft YaHei UI", 10F),
+                Location = new Point(34, 294),
+                Size = new Size(940, 30)
             };
             Controls.Add(_progressLabel);
 
             Label note = new Label
             {
-                Text = "用途：学习参考和技术测试。不可用于违法、代刷倒卖、盈利或规避平台规则。GitHub 链接仅用于查看开源代码；star 只是支持，不作为授权条件。",
+                Text = "支持项目：如果觉得这个开源工具对你有帮助，欢迎到 GitHub 仓库自愿点个 Star。Star 只是支持，不是授权条件。",
                 ForeColor = Color.DimGray,
-                Location = new Point(20, 244),
-                Size = new Size(840, 34)
+                Font = new Font("Microsoft YaHei UI", 9F),
+                Location = new Point(34, 336),
+                Size = new Size(940, 28)
             };
             Controls.Add(note);
+
+            Label disclaimer = new Label
+            {
+                Text = "免责声明：仅供学习参考和技术测试，请勿用于违法、代刷倒卖、盈利或规避平台规则。使用者自行承担使用风险，作者不承担任何法律责任。",
+                ForeColor = Color.FromArgb(107, 114, 128),
+                Font = new Font("Microsoft YaHei UI", 9F),
+                Location = new Point(34, 366),
+                Size = new Size(940, 42)
+            };
+            Controls.Add(disclaimer);
 
             _logBox = new TextBox
             {
                 Multiline = true,
                 ReadOnly = true,
                 ScrollBars = ScrollBars.Vertical,
-                Location = new Point(20, 284),
-                Size = new Size(840, 320),
+                BackColor = Color.White,
+                Location = new Point(34, 420),
+                Size = new Size(940, 230),
+                Font = new Font("Consolas", 9F),
                 Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right
             };
             Controls.Add(_logBox);
