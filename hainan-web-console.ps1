@@ -118,7 +118,7 @@ pre { background: #111827; color: #d1fae5; padding: 14px; border-radius: 7px; mi
     <div class="k">进程号</div><div id="pid">-</div>
   </div>
   <div class="note">请先打开课程页面并手动播放视频；本工具只保持播放，并在小节到 100% 后进入下一节。</div>
-  <div class="note">说明：本项目开源、仅供学习参考和技术测试。软件不是商品，不提供付费授权，也不使用前置 star 验证。</div>
+  <div class="note">说明：本项目开源、仅供学习参考和技术测试。软件不是商品，不提供付费授权，也不使用前置 star 验证。喜欢的话欢迎到 GitHub 仓库自愿点 Star。</div>
 </div>
 
 <div class="panel">

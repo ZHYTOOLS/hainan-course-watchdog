@@ -2,7 +2,7 @@
 
 课程监听助手：Windows 桌面 EXE + 本地浏览器控制台 + PowerShell 后台脚本。
 
-GitHub 仓库：https://github.com/ZHENGHAOYa/hainan-course-watchdog
+GitHub 仓库：https://github.com/ZHYTOOLS/hainan-course-watchdog
 
 ## 用途
 

@@ -36,7 +36,7 @@ namespace HainanWatchdog
 
     internal class MainForm : Form
     {
-        private const string DefaultRepoUrl = "https://github.com/ZHENGHAOYa/hainan-course-watchdog";
+        private const string DefaultRepoUrl = "https://github.com/ZHYTOOLS/hainan-course-watchdog";
         private readonly string _repoUrlPath;
 
         private readonly string _baseDir;
